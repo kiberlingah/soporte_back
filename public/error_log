@@ -1,0 +1,94 @@
+[01-Dec-2025 05:50:49 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 21
+[01-Dec-2025 05:50:49 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 22
+[01-Dec-2025 05:50:49 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 23
+[01-Dec-2025 05:50:49 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 24
+[01-Dec-2025 05:50:49 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 25
+[01-Dec-2025 05:50:49 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'nombres' cannot be null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php:20
+Stack trace:
+#0 /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php(20): PDOStatement->execute()
+#1 /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php(16): App\Repositories\ClienteRepository->create()
+#2 /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php(16): App\Services\ClienteService->registrar()
+#3 /home/spyrocod/soporte_tecnico/app/Core/Router.php(35): App\Controllers\ClienteController->registrar()
+#4 /home/spyrocod/soporte_tecnico/public/index.php(57): App\Core\Router->dispatch()
+#5 {main}
+  thrown in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 20
+[01-Dec-2025 05:50:57 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 21
+[01-Dec-2025 05:50:57 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 22
+[01-Dec-2025 05:50:57 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 23
+[01-Dec-2025 05:50:57 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 24
+[01-Dec-2025 05:50:57 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 25
+[01-Dec-2025 05:50:57 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'nombres' cannot be null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php:20
+Stack trace:
+#0 /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php(20): PDOStatement->execute()
+#1 /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php(16): App\Repositories\ClienteRepository->create()
+#2 /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php(16): App\Services\ClienteService->registrar()
+#3 /home/spyrocod/soporte_tecnico/app/Core/Router.php(35): App\Controllers\ClienteController->registrar()
+#4 /home/spyrocod/soporte_tecnico/public/index.php(57): App\Core\Router->dispatch()
+#5 {main}
+  thrown in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 20
+[01-Dec-2025 05:51:09 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:09 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:19 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:19 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:31 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:31 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:33 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:51:33 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:52:02 UTC] PHP Warning:  Attempt to read property "fecha_ultima_actualizacion" on false in /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php on line 44
+[01-Dec-2025 05:52:02 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 50
+[01-Dec-2025 05:52:02 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 51
+[01-Dec-2025 05:52:02 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 52
+[01-Dec-2025 05:52:02 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 53
+[01-Dec-2025 05:52:15 UTC] PHP Warning:  Attempt to read property "fecha_ultima_actualizacion" on false in /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php on line 44
+[01-Dec-2025 05:52:15 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 50
+[01-Dec-2025 05:52:15 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 51
+[01-Dec-2025 05:52:15 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 52
+[01-Dec-2025 05:52:15 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 53
+[01-Dec-2025 05:53:07 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 21
+[01-Dec-2025 05:53:07 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 22
+[01-Dec-2025 05:53:07 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 23
+[01-Dec-2025 05:53:07 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 24
+[01-Dec-2025 05:53:07 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 25
+[01-Dec-2025 05:53:07 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'nombres' cannot be null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php:20
+Stack trace:
+#0 /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php(20): PDOStatement->execute()
+#1 /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php(16): App\Repositories\ClienteRepository->create()
+#2 /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php(16): App\Services\ClienteService->registrar()
+#3 /home/spyrocod/soporte_tecnico/app/Core/Router.php(35): App\Controllers\ClienteController->registrar()
+#4 /home/spyrocod/soporte_tecnico/public/index.php(57): App\Core\Router->dispatch()
+#5 {main}
+  thrown in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 20
+[01-Dec-2025 05:53:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 21
+[01-Dec-2025 05:53:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 22
+[01-Dec-2025 05:53:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 23
+[01-Dec-2025 05:53:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 24
+[01-Dec-2025 05:53:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 25
+[01-Dec-2025 05:53:13 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'nombres' cannot be null in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php:20
+Stack trace:
+#0 /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php(20): PDOStatement->execute()
+#1 /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php(16): App\Repositories\ClienteRepository->create()
+#2 /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php(16): App\Services\ClienteService->registrar()
+#3 /home/spyrocod/soporte_tecnico/app/Core/Router.php(35): App\Controllers\ClienteController->registrar()
+#4 /home/spyrocod/soporte_tecnico/public/index.php(57): App\Core\Router->dispatch()
+#5 {main}
+  thrown in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 20
+[01-Dec-2025 05:53:29 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:53:29 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:53:35 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:53:35 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:53:52 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:53:52 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:55:34 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:55:34 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:55:55 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:56:06 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:56:17 UTC] PHP Warning:  Undefined array key "correo" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 05:56:17 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 06:02:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 06:02:13 UTC] PHP Warning:  Trying to access array offset on null in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 06:03:53 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 25
+[01-Dec-2025 06:06:29 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 06:07:37 UTC] PHP Warning:  Attempt to read property "fecha_ultima_actualizacion" on false in /home/spyrocod/soporte_tecnico/app/Services/ClienteService.php on line 44
+[01-Dec-2025 06:07:37 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Repositories/ClienteRepository.php on line 53
+[01-Dec-2025 06:10:48 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
+[01-Dec-2025 06:22:42 UTC] PHP Warning:  Undefined array key "contrasena" in /home/spyrocod/soporte_tecnico/app/Controllers/ClienteController.php on line 22
