@@ -12,6 +12,12 @@ class UsuarioRepository {
         $this->db = Database::getConnection();
     }
 
+    public function getByCorreo($correo) {
+        $stmt = $this->db->prepare("SELECT * FROM usuarios WHERE correo = ?");
+        $stmt->execute([$correo]);
+        return $stmt->fetchObject(Usuario::class);
+    }
+
     public function getAll() {
         $stmt = $this->db->query("SELECT id_usuario, nombres, apellidos, telefono, contrasena, correo, rol FROM usuarios");
         return $stmt->fetchAll(PDO::FETCH_CLASS, Usuario::class);
@@ -64,4 +70,10 @@ class UsuarioRepository {
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([$id]);
     }
+
+    public function getListUserTecnicos() {
+         $stmt = $this->db->query("SELECT id_usuario, nombres, apellidos, telefono, correo, rol FROM usuarios where rol='tecnico'");
+        return $stmt->fetchAll(PDO::FETCH_CLASS, Usuario::class);
+    }
+
 }

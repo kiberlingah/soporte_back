@@ -13,6 +13,7 @@ use App\Controllers\CitaPagoController;
 use App\Controllers\ServicioPagoController;
 use App\Controllers\CitaDiagnosticoController;
 use App\Controllers\MercadoPagoController;
+use App\Controllers\ServicioTecnicoController;
 
 header("Content-Type: application/json; charset=UTF-8");
 
@@ -25,23 +26,32 @@ header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 // Manejo de errores (sin romper JSON)
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE & ~E_DEPRECATED);
 ini_set('display_errors', 0);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
 $router = new Router();
 
 // usuarios:
-$router->get('/usuarios', [UsuarioController::class, 'listar']);
+$router->get('/usuarios/listar', [UsuarioController::class, 'listar']);
 $router->get('/usuarios/ver', [UsuarioController::class, 'obtener']);
-$router->post('/usuarios', [UsuarioController::class, 'crear']);
-$router->put('/usuarios', [UsuarioController::class, 'actualizar']);
-$router->delete('/usuarios', [UsuarioController::class, 'eliminar']);
+$router->post('/usuarios/registrar', [UsuarioController::class, 'crear']);
+$router->put('/usuarios/actualizar', [UsuarioController::class, 'actualizar']);
+$router->delete('/usuarios/eliminar', [UsuarioController::class, 'eliminar']);
+$router->get('/usuarios/lista_tecnicos', [UsuarioController::class, 'listarTecnicos']);
+$router->post('/usuarios/login', [UsuarioController::class, 'login']);
 
 //clientes
 $router->post('/clientes/registrar', [ClienteController::class, 'registrar']);
 $router->get('/clientes/ver', [ClienteController::class, 'obtenerCliente']);
+$router->get('/clientes/listar', [ClienteController::class, 'listarClientes']);
 $router->post('/clientes/login', [ClienteController::class, 'login']);
 $router->put('/clientes/actualizar', [ClienteController::class, 'actualizar']);
 $router->delete('/clientes/eliminar', [ClienteController::class, 'eliminar']);
 $router->get('/clientes/lista_pagos', [ClienteController::class, 'listarPagosClientes']);
+$router->get('/clientes/detalles_pago', [ClienteController::class, 'detallesPagos']);
+$router->put('/clientes/solicitar_eliminacion', [ClienteController::class, 'solicitarEliminacion']);
+$router->post('/clientes/reactivar_cuenta', [ClienteController::class, 'reactivarCuenta']);
+
 
 //distritos
 $router->get('/distritos/listar', [DistritoController::class, 'listar']);
@@ -55,7 +65,7 @@ $router->get('/modalidades/ver', [ModalidadServicioController::class, 'obtener']
 $router->get('/servicios/listar', [ServicioController::class, 'listar']);
 $router->get('/servicios/listaInstalacion', [ServicioController::class, 'listarInstalacion']);
 $router->get('/servicios/listaReparacion', [ServicioController::class, 'listarReparacion']);
-$router->get('/servicios/ver', [ModalidadServicioController::class, 'obtener']);
+$router->get('/servicios/ver', [ServicioController::class, 'obtener']);
 
 //horarios
 
@@ -71,13 +81,24 @@ $router->get('/tarifas/verdistrito', [TarifaDomicilioController::class, 'obtener
 
 //cita
 $router->post('/citas/cita_pago', [CitaPagoController::class, 'registrarCitaYPago']);
+$router->get('/citas/obtenerId', [CitaDiagnosticoController::class, 'obtenerCitaId']);
 $router->get('/citas/listapendientes', [CitaDiagnosticoController::class, 'listarPendientes']);
 $router->get('/citas/listatecnico', [CitaDiagnosticoController::class, 'listarPorTecnico']);
-$router->put('/citas/asignar-tecnico/{id_cita}', [CitaDiagnosticoController::class, 'asignarTecnico']);
-$router->put('/citas/comentario-tecnico/{id_cita}', [CitaDiagnosticoController::class, 'actualizarComentarioTecnico']);
+$router->put('/citas/asignar-tecnico', [CitaDiagnosticoController::class, 'asignarTecnico']);
+$router->put('/citas/comentario-tecnico', [CitaDiagnosticoController::class, 'actualizarComentarioTecnico']);
+$router->post('/citas/finalizar', [CitaDiagnosticoController::class, 'finalizarCita']);
 
-//servicio
+//servicio_Tecnico
 $router->post('/servicios_tecnicos/instalacion_pago', [ServicioPagoController::class, 'registrarServicioYPago']);
+$router->post('/servicios_tecnicos/reparacion', [ServicioPagoController::class, 'registrarServicioSinPago']);
+$router->get( '/servicios_tecnicos/falta-pago',[ServicioTecnicoController::class, 'obtenerFaltaPago']);
+$router->post('/servicios_tecnicos/registrar-pago-rep', [ServicioPagoController::class, 'registrarPago']);
+
+$router->get('/servicios_tecnicos/obtenerId', [ServicioTecnicoController::class, 'obtenerServicioTecnicoId']);
+$router->get('/servicios_tecnicos/listapendientes', [ServicioTecnicoController::class, 'listarPendientes']);
+$router->get('/servicios_tecnicos/listatecnico', [ServicioTecnicoController::class, 'listarPorTecnico']);
+$router->put('/servicios_tecnicos/asignar-tecnico', [ServicioTecnicoController::class, 'asignarTecnico']);
+$router->put('/servicios_tecnicos/comentario-tecnico', [ServicioTecnicoController::class, 'actualizarComentarioTecnico']);
 
 
 //Mercado Pago

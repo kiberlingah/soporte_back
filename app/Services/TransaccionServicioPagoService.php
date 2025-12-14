@@ -51,4 +51,33 @@ class TransaccionServicioPagoService {
             ];
         }
     }
+
+    public function registrarServicioSinPago($servicioData) {
+        try {
+            // INICIAMOS LA TRANSACCIÓN
+            $this->db->beginTransaction();
+
+            // 1. Registrar el servicio técnico
+            $idServicio = $this->servicioRepo->crearServicioTecnico($servicioData);
+
+            // SI TODO VA BIEN → CONFIRMAR
+            $this->db->commit();
+
+            return [
+                "servicio_tecnico" => $idServicio,
+                "mensaje" => "Servicio técnico registrado correctamente"
+            ];
+
+        } catch (Exception $e) {
+            // SI ALGO FALLA → ROLLBACK
+            $this->db->rollBack();
+            http_response_code(500);
+
+            return [
+                "error" => "Error al registrar el servicio técnico",
+                "detalle" => $e->getMessage()
+            ];
+        }
+    }
+    
 }

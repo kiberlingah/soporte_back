@@ -17,8 +17,8 @@ class CitaDiagnosticoRepository {
                 (id_cliente, id_horario, fecha_atencion, estado, id_modalidad,
                  id_tarifadomicilio, id_distrito, direccion, comentario_cliente,
                  documento, id_usuario, observacion_tecnico, precio_diagnostico,
-                 precio_domicilio,acepto)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                 precio_domicilio,acepto, tipo)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
@@ -36,7 +36,8 @@ class CitaDiagnosticoRepository {
             $data['observacion_tecnico'],
             $data['precio_diagnostico'],
             $data['precio_domicilio'],
-            $data['acepto']
+            $data['acepto'],
+            $data['tipo']
         ]);
 
         return $this->db->lastInsertId();
@@ -92,7 +93,7 @@ class CitaDiagnosticoRepository {
                     precio_diagnostico,
                     precio_domicilio
                 FROM citas_diagnostico
-                WHERE estado = 'tecnico' 
+                WHERE estado = 'Tecnico' 
                 AND id_usuario = ?
                 ORDER BY fecha_atencion ASC";
 
@@ -105,8 +106,8 @@ class CitaDiagnosticoRepository {
     public function asignarTecnico($id_cita, $id_usuario) {
 
         $sql = "UPDATE citas_diagnostico 
-                SET id_usuario = ?, estado = 'tecnico'
-                WHERE id_cita = ? AND estado = 'pendiente'";
+                SET id_usuario = ?, estado = 'Tecnico'
+                WHERE id_cita = ?";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$id_usuario, $id_cita]);
@@ -121,7 +122,8 @@ class CitaDiagnosticoRepository {
     public function actualizarComentarioTecnico($id_cita, $comentario)
     {
         $sql = "UPDATE citas_diagnostico 
-                SET observacion_tecnico = ?
+                SET observacion_tecnico = ?,
+                estado = 'Faltapago'
                 WHERE id_cita = ?";
 
         $stmt = $this->db->prepare($sql);
@@ -133,4 +135,18 @@ class CitaDiagnosticoRepository {
             return ["mensaje" => "No se pudo actualizar. Verifique si la cita existe"];
         }
     }
+
+    public function actualizarComentarioYEstado($id_cita, $observacion_tecnico, $estado)
+{
+    $sql = "UPDATE citas_diagnostico
+            SET observacion_tecnico = ?, estado = ?
+            WHERE id_cita = ?";
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute([$observacion_tecnico, $estado, $id_cita]);
+
+    // if ($stmt->rowCount() === 0) {
+    //     throw new \Exception("No se actualizó la cita");
+    // }
+}
 }

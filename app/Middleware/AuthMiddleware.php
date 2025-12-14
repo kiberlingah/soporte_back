@@ -1,5 +1,5 @@
 <?php
-/*namespace App\Middleware;
+namespace App\Middleware;
 
 use App\Core\Jwt;
 
@@ -26,4 +26,4 @@ class AuthMiddleware {
 
         return $payload;
     }
-}*/
+}

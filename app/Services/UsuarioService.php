@@ -3,6 +3,7 @@ namespace App\Services;
 
 use App\Repositories\UsuarioRepository;
 use App\Models\Usuario;
+use App\Core\Jwt;
 
 class UsuarioService {
     private $repo;
@@ -29,6 +30,29 @@ class UsuarioService {
 
     public function eliminar(int $id): bool {
         return $this->repo->delete($id);
+    }
+
+    public function listarTecnicos() {
+        return $this->repo->getListUserTecnicos();
+    }
+
+    public function login($correo, $contrasena) {
+
+        $usuario = $this->repo->getByCorreo($correo);
+
+        // Usuario no encontrado
+        if (!$usuario) return false;
+
+        // Verificar contraseña
+        if (!password_verify($contrasena, $usuario->contrasena)) return false;
+
+        // Generar token con información útil
+        return Jwt::generar([
+            'id_usuario' => $usuario->id_usuario,
+            'correo'     => $usuario->correo,
+            'rol'        => $usuario->rol,
+            'exp'        => time() + (60 * 60 * 24) // Expira en 24 horas
+        ]);
     }
 }
 

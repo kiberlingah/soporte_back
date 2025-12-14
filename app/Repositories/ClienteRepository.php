@@ -17,7 +17,7 @@ class ClienteRepository
 
     public function getAll()
     {
-        $stmt = $this->db->query("SELECT * FROM clientes");
+        $stmt = $this->db->query("SELECT id_cliente, nombres, apellidos, telefono, correo, estado_cuenta, fecha_ultima_actualizacion, fecha_solicitud_eliminacion FROM clientes");
         return $stmt->fetchAll(PDO::FETCH_CLASS, Cliente::class);
     }
 
@@ -57,18 +57,21 @@ class ClienteRepository
 
     public function update($id, $data)
     {
-        $sql = "UPDATE clientes SET nombres=?, apellidos=?, telefono=?, contrasena=?, fecha_ultima_actualizacion=NOW()
-                WHERE id_cliente=?";
+    $sql = "UPDATE clientes 
+            SET nombres = ?, 
+                apellidos = ?, 
+                telefono = ?, 
+                fecha_ultima_actualizacion = NOW()
+            WHERE id_cliente = ?";
 
-        $stmt = $this->db->prepare($sql);
+    $stmt = $this->db->prepare($sql);
 
-        return $stmt->execute([
-            $data['nombres'],
-            $data['apellidos'],
-            $data['telefono'],
-            password_hash($data['contrasena'], PASSWORD_BCRYPT),
-            $id
-        ]);
+    return $stmt->execute([
+        $data['nombres'],
+        $data['apellidos'],
+        $data['telefono'],
+        $id
+    ]);
     }
 
     public function marcarInactivo($id)

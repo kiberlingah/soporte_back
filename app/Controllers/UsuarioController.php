@@ -76,4 +76,28 @@ class UsuarioController {
 
         echo json_encode(["mensaje" => "Usuario eliminado"]);
     }
+
+    public function login() {
+        $data = json_decode(file_get_contents("php://input"), true);
+
+        if (!$data || !isset($data['correo']) || !isset($data['contrasena'])) {
+            http_response_code(400);
+            echo json_encode(["error" => "Datos incompletos"]);
+            return;
+        }
+
+        $token = $this->service->login($data['correo'], $data['contrasena']);
+
+        if (!$token) {
+            http_response_code(401);
+            echo json_encode(["error" => "Credenciales inválidas"]);
+            return;
+        }
+
+        echo json_encode(["token" => $token]);
+    }
+
+    public function listarTecnicos() {
+        echo json_encode($this->service->listarTecnicos());
+    }
 }
