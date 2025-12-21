@@ -162,7 +162,7 @@ class ServicioTecnicoRepository
         $sql = "
             SELECT *
             FROM servicios_tecnicos
-            WHERE id_usuario = :id_usuario
+            WHERE id_usuario = :id_usuario AND estado = 'Tecnico'
             ORDER BY fecha_atencion DESC
         ";
         $stmt = $this->db->prepare($sql);
@@ -189,7 +189,7 @@ class ServicioTecnicoRepository
     {
         $sql = "
             UPDATE servicios_tecnicos
-            SET observacion_tecnico = :observacion_tecnico
+            SET observacion_tecnico = :observacion_tecnico, estado = 'Finalizado'
             WHERE id_servicio_tecnico = :id_servicio_tecnico
         ";
         $stmt = $this->db->prepare($sql);
